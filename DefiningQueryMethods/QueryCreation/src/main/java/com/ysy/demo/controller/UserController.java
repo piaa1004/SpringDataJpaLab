@@ -89,7 +89,15 @@ public class UserController {
     }
 
     // 유저 업데이트
-    @PutMapping("/{id}")
+    /*
+     { 
+    	"firstname":"철수",
+    	"lastname":"김",
+    	"email":"XXXXXXXX@example.com",
+    	"status":"hello"
+	}
+     */
+    @PutMapping("/update")
     public void updateUser(@RequestBody UserDTO userDTO) {
         userService.updateUser(userDTO.getFirstname(), 
         		userDTO.getLastname(),
@@ -122,7 +130,7 @@ public class UserController {
         return ResponseEntity.ok(users);
     }
 
-    // 성 또는 이름으로 중복 제거된 사용자 검색
+    // 성 또는 이름으로 중복이 제거된 사용자 검색
     @GetMapping("/distinct") // /users/distinct?lastname=Doe&firstname=John
     public ResponseEntity<List<UserDTO>> findDistinctUsers(@RequestParam String lastname, @RequestParam String firstname) {
         List<UserDTO> users = userService.findDistinctPeopleByLastnameOrFirstname(lastname, firstname);
