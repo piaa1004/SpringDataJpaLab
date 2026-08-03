@@ -27,3 +27,16 @@ spring:
    
   config:
     import: classpath:users.properties  
+
+logging:
+   level:
+     root: INFO
+     com:
+       ysy:
+         demo: INFO
+     org:
+       hibernate:
+         SQL: DEBUG
+         orm:
+           jdbc:
+             bind: TRACE
