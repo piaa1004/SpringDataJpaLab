@@ -1,6 +1,5 @@
 package com.ysy.demo.entity;
 
-import java.time.LocalDateTime;
 
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
@@ -15,13 +14,21 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@DynamicInsert
-@DynamicUpdate
+@DynamicInsert // ???
+//@DynamicUpdate
 @Entity
 public class Person extends BaseEntity{
 	
-	@Id @GeneratedValue(strategy = GenerationType.AUTO)
+	@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long Id;
+	
+	// nullable is true
 	private String name;
+	
+	@Column(
+		length = 20,
+		columnDefinition = "varchar(20) default 'UnKnown'"
+	)
+	private String mobile;
 
 }
